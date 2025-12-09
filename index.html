@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday S 🎉🌹</title>
+
+<style>
+/* ---------------- Base Styles ---------------- */
+:root {
+  --bg1: #ffb5c8;
+  --bg2: #a9c6ff;
+  --bg3: #baffd6;
+  --bg4: #ffe3ae;
+
+  --warm1: #ffdde6;
+  --warm2: #fff7f0;
+  --text: #2c2438;
+  --soft: #574d62;
+
+  --accent1: #9f80ff;
+  --accent2: #ff8ebf;
+}
+
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+  color: var(--text);
+  overflow-x: hidden;
+
+  background: linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+  background-size: 500% 500%;
+  animation: bgShift 18s ease infinite;
+
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* Smooth gradient shift */
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --------------- Card Styles --------------- */
+.card {
+  width: min(900px, 95%);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  padding: clamp(1.3rem, 3.5vw, 3rem);
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.1);
+
+  text-align: center;
+  animation: fadeIn 1.6s ease forwards;
+  transform: translateY(25px);
+  opacity: 0;
+}
+
+/* fade in */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+/* Title */
+.title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--accent1), var(--accent2));
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+/* Subtitle */
+.subtitle {
+  color: var(--soft);
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  letter-spacing: 0.4px;
+  margin-bottom: 1.4rem;
+}
+
+/* Main wish */
+.wish {
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  line-height: 1.7;
+  color: #3d3345;
+  white-space: pre-line;
+
+  background: linear-gradient(180deg, var(--warm1), var(--warm2));
+  padding: 1.4rem 1.2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  
+  animation: softGlow 4s ease-in-out infinite;
+}
+
+/* Soft pulsing glow */
+@keyframes softGlow {
+  0% { box-shadow: 0 4px 14px rgba(255,180,180,0.15); }
+  50% { box-shadow: 0 6px 25px rgba(255,200,200,0.25); }
+  100% { box-shadow: 0 4px 14px rgba(255,180,180,0.15); }
+}
+
+/* Floating background decor */
+.float {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: 0.18;
+  z-index: -1;
+}
+
+.f1 { width: 240px; height: 240px; background:#ffe3f0; left: 4%; top: 8%; animation: float1 8s ease-in-out infinite; }
+.f2 { width: 180px; height: 180px; background:#d2e2ff; right: 6%; bottom: 12%; animation: float2 12s ease-in-out infinite; }
+.f3 { width: 200px; height: 200px; background:#d1ffd8; left: 40%; bottom: 6%; animation: float3 10s ease-in-out infinite; }
+
+@keyframes float1 { 0%{transform:translateY(0)}50%{transform:translateY(-22px)}100%{transform:translateY(0)} }
+@keyframes float2 { 0%{transform:translateY(0)}50%{transform:translateY(-28px)}100%{transform:translateY(0)} }
+@keyframes float3 { 0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)} }
+
+/* motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  body, .card, .float, .wish { animation: none !important; }
+}
+</style>
+</head>
+
+<body>
+<!-- Floating background -->
+<div class="float f1"></div>
+<div class="float f2"></div>
+<div class="float f3"></div>
+
+<!-- Main card -->
+<div class="card">
+  <div class="title">Happy Birthday💛🎉</div>
+
+  <div class="subtitle">Wishing you warmth, softness, and every beautiful thing today.</div>
+
+  <div class="wish">
+May your day unfold in gentle light,  
+wrapped in warmth, soft magic, and beautiful calm. ✨💛
+
+May joy find you softly,  
+and may every moment glow with kindness, love,  
+and the quiet miracles meant just for you. 🌟💖
+
+Your presence brings a peaceful brightness into the world —  
+I hope this new year of your life returns that same glow to you  
+in deeper, sweeter, unforgettable ways. ✨
+
+Happiest Birthday 
+May your heart feel held, celebrated, and deeply cherished today.  
+🎉💞🎂✨💖
+💫
+  </div>
+</div>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+function gentleConfetti() {
+  var end = Date.now() + 1400;
+
+  (function frame() {
+    confetti({
+      particleCount: 10,
+      startVelocity: 26,
+      spread: 200,
+      ticks: 190,
+      origin: {
+        x: Math.random(),
+        y: Math.random() * 0.4
+      },
+      colors: ["#ff9ab5","#ffd6e7","#b0ffd6","#9ab8ff","#ffe3ae"]
+    });
+
+    if (Date.now() < end) {
+      requestAnimationFrame(frame);
+    }
+  }());
+}
+
+/* start confetti on load */
+window.onload = gentleConfetti;
+</script>
+
+</body>
+</html>
